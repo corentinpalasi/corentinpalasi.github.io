@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corentin Palasi portfolio</title>
+<meta name="claude:search" content="A data science portfolio laid out like a metro line, with one station per project. The home page lists the projects as cards and each opens its own page showing the problem, approach, stack, result, role and a link to its code. It covers GPS trace analysis, a ticket purchase prediction model, a legal GenAI hackathon app, retail sales forecasting and a gamified companion app, and housing price forecasting around new metro stations.">
+<meta name="description" content="Data science portfolio of Corentin Palasi: five projects, each with problem, approach, stack, result and code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a portfolio a recruiter skims in 30 seconds, precise and calm
+   IDEA a metro map: one line, four stations, each station a project
+   PICTURE the line across the first screen with its four stations, then each project's own evidence (plot, bars, screenshots)
+   COLOUR white, black ink, line colours red / blue / amber / green, one per project
+   TYPE Figtree 800 for titles, Figtree for text
+   LAYOUT laptop: name and pitch, full-width line beneath, then one band per project (text left, evidence right) hanging off a vertical line; phone: everything stacked, line at the left edge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#5a626d,#9aa4b2);--rule:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--pink:#e5007d;--teal:#00879a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+header{padding-block:clamp(32px,5vw,64px) 8px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font-weight:800;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pitch{font-size:clamp(18px,2vw,21px);margin:14px 0 0;max-width:34ch;color:var(--ink)}
+.facts{display:grid;gap:10px;font-size:15.5px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--soft)}.btn.pri:hover{opacity:.85;background:var(--ink)}
+.btn:focus-visible,.st:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* the metro line */
+.map{position:relative;margin-top:clamp(28px,4vw,48px);padding-block:18px 8px}
+.map ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.map ol::before{content:"";position:absolute;left:0;right:0;top:21px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--red) 0 20%,var(--pink) 20% 40%,var(--blue) 40% 60%,var(--amber) 60% 80%,var(--green) 80% 100%)}
+.st{position:relative;display:grid;justify-items:start;gap:10px;text-decoration:none;padding-right:12px}
+.st i{width:54px;height:54px;border-radius:50%;background:var(--bg);border:7px solid var(--c);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;transition:transform .2s}
+.st:hover i{transform:scale(1.08)}
+.st b{font-weight:800;font-size:17px;line-height:1.2}
+.st span{font-size:14px;color:var(--mut);line-height:1.35}
+/* project bands */
+main{padding-bottom:40px}
+.proj{position:relative;padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,32px) 74px;border-top:1px solid var(--rule)}
+.dot{position:absolute;left:0;top:clamp(36px,5vw,64px);width:54px;height:54px;border-radius:50%;background:var(--bg);border:7px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:18px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance}
+.ctx{color:var(--mut);font-size:15px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 48px;margin-top:24px;align-items:start}
+dl{margin:0;display:grid;gap:16px}
+dt{font-weight:800;font-size:15px}
+dd{margin:2px 0 0;max-width:62ch}
+dd ul{margin:4px 0 0;padding-left:1.1em}
+dd li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links .btn{border-color:var(--c)}
+.links .btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.amber .links .btn.pri{color:#111418}
+.note{font-size:14px;color:var(--mut);margin-top:10px;max-width:70ch}
+.note code{font-size:13px}
+/* evidence panels */
+.ev{display:grid;gap:12px}
+.panel{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.panel h3{margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.3}
+.panel p{margin:0 0 12px;font-size:14.5px;color:var(--mut)}
+.panel img{border-radius:8px;background:#fff;margin-inline:auto}
+.big{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:4px}
+.big div{font-size:14px;color:var(--mut)}
+.big b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px}
+.bar u{display:block;height:18px;border-radius:4px;background:color-mix(in srgb,var(--c) 30%,var(--rule));text-decoration:none}
+.bar u.hi{background:var(--c)}
+.bar em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.shots img{border-radius:8px;border:1px solid var(--rule)}
+.cap{font-size:13.5px;color:var(--mut);margin-top:6px}
+footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.top,.grid{grid-template-columns:minmax(0,1fr)}.map ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.map ol::before{display:none}}
+@media(max-width:600px){
+.map ol{grid-template-columns:minmax(0,1fr);gap:16px}
+.map ol::before{display:block;left:21px;right:auto;top:0;bottom:0;width:12px;height:auto;background:linear-gradient(180deg,var(--red) 0 20%,var(--pink) 20% 40%,var(--blue) 40% 60%,var(--amber) 60% 80%,var(--green) 80% 100%)}
+.st{grid-template-columns:54px minmax(0,1fr);column-gap:14px;align-items:center}
+.st i{grid-row:span 2}
+.proj{padding-left:66px}
+.bar{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}
+.shots{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.st i{transition:none}}
+/* home tiles and project pages */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding-block:clamp(28px,4vw,48px) 48px}
+.tile{color:var(--ink);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px;padding:20px 20px 18px;border:1px solid var(--rule);border-top:8px solid var(--c);border-radius:14px;text-decoration:none;background:var(--bg);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 10%,transparent)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tile .tn{width:44px;height:44px;border-radius:50%;border:5px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:4px}
+.tile h3{margin:0;font-size:15px;font-weight:600;line-height:1.4;color:var(--mut)}
+.tile .tsub{font-size:21px;font-weight:800;line-height:1.2}
+.tile .tc{font-size:14px;color:var(--mut);line-height:1.4}
+.tile .tk{margin-top:6px;font-size:15px;color:var(--mut)}
+.tile .tk b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}
+.tile .go{font-weight:700;font-size:15px;margin-top:14px;align-self:end}
+.topbar{display:none;padding-block:18px;border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.topbar a:hover{text-decoration:underline}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+.pn a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pn a:hover{text-decoration:underline}
+body.detail #home{display:none}
+body.detail .topbar{display:block}
+body.detail .proj{border-top:0}
+.js main .proj{display:none}
+.js main .proj.on{display:block}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.model{border:1px solid var(--rule);border-radius:14px;padding:18px;text-align:center;background:var(--soft)}
+.model img{height:110px;width:auto;margin:0 auto 12px;border-radius:10px;background:#fff;padding:6px}
+.model b{display:block;font-size:17px;font-weight:800}
+.model span{display:block;font-size:13.5px;color:var(--mut);margin:2px 0 8px}
+.model p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:700px){.models{grid-template-columns:minmax(0,1fr)}}
+.deck{margin-top:28px}
+.deck h3{margin:0 0 10px;font-size:19px;font-weight:800}
+.dk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:12px;scrollbar-width:thin}
+.dk-track img{flex:0 0 100%;min-width:0;width:100%;height:auto;scroll-snap-align:center;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.dk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.dk-bar button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--c);background:var(--bg);color:var(--ink);font:700 18px Figtree,sans-serif;cursor:pointer}
+.dk-bar button:hover{background:var(--soft)}
+.dk-bar button:focus-visible,.dk-track:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dk-bar span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile .ttop{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px;margin-bottom:6px}
+.tile .tn{margin-bottom:0;flex:none}
+.tile .tl{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:72px}
+.tile .tl img,.tile .tl svg{height:64px;width:auto;max-width:220px;object-fit:contain;display:block}
+.tile .tl svg{height:52px}
+.tile .tl img.wide{height:48px;border-radius:6px}
+.tile .tl img.sq{height:72px}
+.tile h3{font-size:22px;font-weight:800;color:var(--ink);line-height:1.2}
+.tile .tsub{font-size:16px;font-weight:600;color:var(--ink);line-height:1.35}
+.tile .tc{font-size:14px;color:var(--mut)}
+.star{grid-template-columns:auto 1fr;gap:10px 18px;align-items:baseline}
+.star dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.star dd{margin:0}
+.star dd ul{margin:0;padding-left:18px}
+.star dd li{margin-bottom:4px}
+.star .res{font-size:17px}
+.star .tags{grid-column:1/-1;margin-top:6px}
+.tile,.proj{--c:var(--ink)!important}
+.tile{border-top:1px solid var(--rule)}
+.proj .links .btn.pri{color:var(--bg)!important}
+img{height:auto}
+.bar u{background:var(--rule)}
+.links.top{margin:14px 0 4px}
+.note{font-size:14px;color:var(--mut)}
+.me{display:flex;align-items:center;gap:clamp(16px,3vw,28px)}
+.photo{width:clamp(88px,12vw,128px);height:clamp(88px,12vw,128px)!important;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.social a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}
+.social a:hover{border-color:var(--mut)}
+.social a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.about{max-width:70ch;font-size:17px;line-height:1.6;color:var(--ink);margin:28px 0 0}
+.cv{margin-top:10px}
+.cvbtn{justify-self:start;width:max-content;font:inherit;color:var(--ink);margin-top:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);font-weight:700;cursor:pointer;list-style:none}
+.cv summary::-webkit-details-marker{display:none}
+.cvbtn::after{content:"▾";margin-left:8px}
+.cvbtn[aria-expanded="true"]::after{content:"▴"}
+.cvbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cv-box{margin-top:24px;display:grid;gap:10px;justify-items:start}
+.cv-box[hidden]{display:none}
+.cv-box img{width:min(100%,760px);border:1px solid var(--rule);border-radius:8px;background:#fff}
+.shots.near{margin-top:20px}
+.after{margin-top:0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--soft)}
+.after img{margin-top:12px;border-radius:8px;border:1px solid var(--rule)}
+.after b{font-size:15px}
+.after p{margin:4px 0 0}
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
+.lb button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+h2.cat{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin:40px 0 0}
+h2.cat+.tiles{padding-top:16px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));padding-bottom:8px}
+.after .how{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.panel img.tall{max-height:620px;width:100%;object-fit:cover;object-position:top}
+.proj .links .btn.pri{display:inline-flex;align-items:center;gap:8px}
+ul.facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+ul.facts li{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline}
+ul.facts b{white-space:nowrap;min-width:4.4em}
+ul.facts b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ul.facts span{font-size:15px;line-height:1.45}
+.proj.stacked .grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.proj.stacked .star{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:26px 30px;font-size:18px;line-height:1.55;gap:16px 28px}
+.proj.stacked .star dt{font-size:14px;font-weight:700;color:var(--ink)}
+.proj.stacked .star .res{font-size:19px}
+.proj.stacked .ev{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.proj.stacked .ev .wide{grid-column:1/-1}
+.proj.stacked .ev .wide .models{margin-top:12px}
+@media(max-width:800px){.proj.stacked .ev{grid-template-columns:minmax(0,1fr)}.proj.stacked .star{padding:18px;font-size:16px}}
+.mt{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.mt th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.mt td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--rule)}
+.mt td:first-child,.mt th:first-child{text-align:left;padding-left:0}
+.mt tr.hi td{font-weight:700;color:var(--ink)}
+.proj.stacked .ev .panel img.tall.big{max-height:900px}
+.proj.stacked .ev .team img{max-height:520px;object-fit:cover;width:100%}
+.proj.stacked .shots.g{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.proj.stacked .shots.g img{height:460px;width:auto;max-width:100%}
+.proj.stacked .after.wide{grid-column:1/-1;padding:20px 22px}
+.proj.stacked .after.wide>p{max-width:820px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}.proj.stacked .shots.g img{height:auto;width:100%}}
+.proj.stacked h2+.grid{margin-top:20px}
+.proj.stacked .ev{align-items:stretch}
+.proj.stacked .ev .fit img{max-height:600px;width:auto;max-width:100%;margin:0 auto;display:block}
+.proj.stacked .ev .panel:has(ul.facts):not(.wide){display:flex;flex-direction:column}
+.proj.stacked .ev .panel:has(ul.facts):not(.wide) ul.facts{flex:1;align-content:space-evenly}
+.proj.stacked .ev .wide ul.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+/* VARIANT B v2 "Editorial, consulting-grade": one serif for headings, one sans for text, ink + one restrained navy accent, strict grid, no decoration */
+:root,:root[data-theme]{color-scheme:light;--bg:#f7f4ee!important;--ink:#1a1a1a!important;--mut:#666159!important;--rule:#dcd5c8!important;--soft:#fffdf9!important;--acc:#1e3a5f}
+body{font-family:Figtree,system-ui,sans-serif;font-size:16px}
+.wrap{max-width:1120px}
+h1,h2,.ch,.proj h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em}
+header{padding-block:clamp(48px,7vw,88px) 0}
+/* header: photo | name + credentials, one aligned block */
+header .top{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:32px!important;row-gap:10px!important;align-items:center!important}
+.me{display:contents}
+.photo{grid-row:1/3;width:132px!important;height:132px!important;border:0;box-shadow:none}
+h1{grid-column:2;align-self:end;font-size:clamp(40px,5.4vw,64px)!important;line-height:1!important}
+.top .facts{grid-column:2;align-self:start;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 10px!important;margin:0}
+.top .facts>div:first-child{flex-basis:100%;font-size:16px;color:var(--mut)}
+.top .facts>div:first-child b{color:var(--ink);font-weight:600}
+.social{margin:0!important;gap:10px!important}
+.social a{background:var(--soft);border:1px solid var(--rule);border-radius:8px;min-height:42px;font-size:15px}
+.social a:hover{border-color:var(--ink)}
+.cvbtn{margin:0!important;min-height:42px;border-radius:8px;background:var(--ink);color:var(--soft);border:1px solid var(--ink);font-weight:600;font-size:15px}
+.about{font-family:Fraunces,Georgia,serif;font-size:21px!important;line-height:1.5!important;max-width:62ch!important;margin:36px 0 0!important;padding-top:28px;border-top:1px solid var(--rule)}
+.cv-box{margin-top:24px}
+/* sections */
+.sec{margin-top:64px}
+.sech{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:24px}
+.secn{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.04em}
+.sech h2.cat{margin:0!important;font-size:clamp(26px,3vw,34px)!important}
+.secd{grid-column:2;font-size:15px;color:var(--mut);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:8px}
+.sec:last-of-type .cards{padding-bottom:64px}
+.card{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--ink);box-shadow:0 10px 28px #1a1a1a14}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.thumb{aspect-ratio:16/9;overflow:hidden;background:#fff;border-bottom:1px solid var(--rule);display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.03)}
+.t-concerts img,.t-coffee img,.t-gps img{object-fit:contain;padding:14px 18px;background:#fff}
+.t-magistria img{object-position:center 40%}
+.t-lasore img{object-position:center 45%}
+.cbody{display:flex;flex-direction:column;padding:20px 24px 22px;flex:1}
+.crow{display:flex;justify-content:space-between;align-items:center;height:44px;margin-bottom:12px}
+.no{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.04em;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.clogo{display:flex;gap:8px;align-items:center;height:44px}
+.clogo img,.clogo svg{height:40px;width:auto;display:block}
+.clogo img.wide{height:34px;border-radius:4px}
+.clogo img.sq{height:44px}
+.clogo svg{height:34px}
+.ch{font-size:24px;line-height:1.2;color:var(--ink)}
+.csub{font-size:16px;font-weight:500;color:var(--ink);margin-top:6px;line-height:1.4}
+.meta{font-size:14px;color:var(--mut);margin-top:6px}
+.chips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:12.5px;font-weight:500;color:var(--mut);border:1px solid var(--rule);border-radius:3px;padding:3px 9px}
+.go{margin-top:auto;padding-top:18px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+/* project pages */
+.topbar{background:var(--bg)}
+.proj h2{font-size:clamp(28px,3.6vw,42px)!important;line-height:1.15!important}
+.proj .dot{border-color:var(--ink)!important}
+.proj.stacked .star{background:var(--soft);border-color:var(--rule);border-radius:4px;border-top:2px solid var(--ink)}
+.proj.stacked .star dt{color:var(--acc)}
+.panel,.after{background:var(--soft)!important;border-color:var(--rule)!important;border-radius:4px!important}
+.panel h3,.deck h3{font-family:Fraunces,Georgia,serif;font-weight:600}
+.proj .links .btn{border-radius:6px}
+.proj .links .btn.pri{background:var(--ink)!important;color:var(--soft)!important}
+.bar u{background:#e6dfd2!important}.bar u.hi{background:var(--acc)!important}
+.star .tags span,.tags span{background:transparent!important;border:1px solid var(--rule)!important;border-radius:3px!important;color:var(--mut)!important}
+.model{border-radius:4px!important}
+@media(max-width:760px){header .top{grid-template-columns:minmax(0,1fr)!important}.photo{grid-row:auto;width:96px!important;height:96px!important}h1,.top .facts{grid-column:1}.cards{grid-template-columns:minmax(0,1fr)}.about{font-size:18px!important}.sech{grid-template-columns:auto 1fr}}
+.about{border-top:0!important;padding-top:0!important;margin-top:32px!important}
+.sech{display:block}
+.sech .t{display:flex;align-items:baseline;gap:14px}
+.secd{display:block;margin:6px 0 0}
+/* wider, larger project pages */
+body.detail main.wrap,body.detail .topbar .wrap{max-width:1400px}
+.panel h3,.deck h3,.after>b{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;font-size:23px!important;line-height:1.25!important;margin:0 0 8px!important;display:block}
+.after>b{margin-bottom:10px!important}
+.panel p,.after p{font-size:16px!important;line-height:1.55}
+.cap{font-size:15px!important;line-height:1.5}
+.bar{font-size:15.5px!important}
+ul.facts span{font-size:16px!important}
+ul.facts b{font-size:30px!important}
+.mt{font-size:15.5px!important}
+.model b{font-size:19px!important}.model span,.model p{font-size:15.5px!important}
+.proj.stacked .star{font-size:18.5px!important;padding:30px 36px!important}
+.proj .note{font-size:15px}
+/* scale up on large screens */
+.wrap{max-width:1240px}
+body.detail main.wrap,body.detail .topbar .wrap{max-width:1440px}
+.proj.stacked dd{max-width:none}
+@media(min-width:1500px){html{zoom:1.15}}
+@media(min-width:1800px){html{zoom:1.3}}
+@media(min-width:2100px){html{zoom:1.45}}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header id="home">
+<div class="wrap">
+<div class="top">
+<div class="me">
+<img class="photo" src="img/corentin.jpg" alt="Portrait of Corentin Palasi" width="480" height="480">
+<h1>Corentin Palasi</h1>
+</div>
+<div class="facts">
+<div><b>MSc Data Science &amp; Business Analytics</b>, ESSEC x CentraleSupélec</div>
+<div class="social">
+<a href="https://github.com/corentinpalasi"><svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>corentinpalasi</span></a>
+<a href="https://www.linkedin.com/in/corentin-palasi-a18802225/"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.3a1.45 1.45 0 100 2.9 1.45 1.45 0 000-2.9zM19.4 13.6c0-2.6-1.4-4.3-3.6-4.3-1.2 0-2 .6-2.4 1.2V9.5H11V19h2.5v-5c0-1.3.4-2.4 1.8-2.4 1.3 0 1.6 1.1 1.6 2.5V19h2.5v-5.4z"/></svg><span>Corentin Palasi</span></a>
+</div>
+<button type="button" class="cvbtn" aria-expanded="false" aria-controls="cv">View my CV</button>
+</div>
+</div>
+<p class="about">I am in the first year (M1) of the ESSEC x CentraleSupélec dual-degree MSc in Data Science &amp; Business Analytics, after a Bachelor in Business Administration at Esade. I am a hybrid profile who loves understanding users and building the solution they actually need.</p>
+<div class="cv-box" id="cv" hidden><img src="img/cv.jpg" alt="Corentin Palasi's CV, one page" width="1445" height="1870" loading="lazy">
+<a class="btn" href="files/Corentin-Palasi-CV.pdf" download>Download the PDF</a></div>
+<section class="sec"><div class="sech"><div class="t"><span class="secn">01</span><h2 class="cat">Building products</h2></div><span class="secd">Products built from a user problem, in a team</span></div>
+<div class="cards">
+<a class="card" href="#magistria">
+<span class="thumb t-magistria"><img src="img/magistria-team.jpg" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">01</span><span class="clogo"><svg class="lg" viewBox="0 0 23 23" width="34" height="34" role="img" aria-label="Microsoft"><path fill="#f25022" d="M0 0h11v11H0z"/><path fill="#7fba00" d="M12 0h11v11H12z"/><path fill="#00a4ef" d="M0 12h11v11H0z"/><path fill="#ffb900" d="M12 12h11v11H12z"/></svg></span></span>
+<span class="ch">Microsoft AI x Justice Hackathon</span>
+<span class="csub">MagistrIA: an MVP that summarises case files for judges</span>
+<span class="meta">3rd of 12 teams · Paris, October 2026</span>
+<ul class="chips"><li>Python</li><li>FastAPI</li><li>Mistral Large on Azure</li><li>Ollama</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+<a class="card" href="#lasore">
+<span class="thumb t-lasore"><img src="img/lasore-stage.jpg" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">02</span><span class="clogo"><img src="img/logo-phono.png" alt="Phono, the Lasore mascot" width="222" height="240"><img class="wide" src="img/logo-ennova.jpg" alt="Esade Ennova student association" width="588" height="128"></span></span>
+<span class="ch">Esade student incubator</span>
+<span class="csub">Lasore: finalist of a 6-month start-up project</span>
+<span class="meta">Top 4 of 10 teams · 2023</span>
+<ul class="chips"><li>User research</li><li>Gamification</li><li>Business model</li><li>Pitch</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+</div></section>
+<section class="sec"><div class="sech"><div class="t"><span class="secn">02</span><h2 class="cat">Data science projects</h2></div><span class="secd">Machine learning, causal inference and data analysis</span></div>
+<div class="cards">
+<a class="card" href="#concerts">
+<span class="thumb t-concerts"><img src="img/concerts-features.png" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">03</span><span class="clogo"><img class="sq" src="img/logo-essec-centrale.jpg" alt="ESSEC and CentraleSupélec" width="240" height="235"></span></span>
+<span class="ch">Kaggle challenge</span>
+<span class="csub">Concert ticket prediction</span>
+<span class="meta">3rd of 15 teams · M1 Machine Learning class · November 2026</span>
+<ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+<a class="card" href="#rail">
+<span class="thumb t-rail"><img src="img/decks/rail-01.jpg" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">04</span><span class="clogo"><img class="sq" src="img/logo-redp.png" alt="Rail Estate Data Project logo" width="235" height="260"></span></span>
+<span class="ch">Le Wagon Data Science bootcamp</span>
+<span class="csub">Rail Estate, Grand Paris stations and housing prices</span>
+<span class="meta">Final project · December 2025</span>
+<ul class="chips"><li>Python</li><li>XGBoost</li><li>TensorFlow</li><li>FastAPI</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+<a class="card" href="#coffee">
+<span class="thumb t-coffee"><img src="img/coffee-daily.png" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">05</span><span class="clogo"></span></span>
+<span class="ch">Personal machine learning project</span>
+<span class="csub">Coffee shop sales: what drives revenue, can it be forecast?</span>
+<span class="meta">3 New York stores · Kaggle data</span>
+<ul class="chips"><li>Python</li><li>DuckDB SQL</li><li>scikit-learn</li><li>Streamlit</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+<a class="card" href="#gps">
+<span class="thumb t-gps"><img src="img/gps-heatmap.png" alt="" loading="lazy"></span>
+<span class="cbody">
+<span class="crow"><span class="no">06</span><span class="clogo"><img class="wide" src="img/logo-tracs.jpg" alt="TRACS, CentraleSupélec intelligence and analysis tournament" width="570" height="202"></span></span>
+<span class="ch">DefenseTech Hackathon</span>
+<span class="csub">Finding two people's secret meetings in 135M GPS points</span>
+<span class="meta">CentraleSupélec · December 2026</span>
+<ul class="chips"><li>Python</li><li>numpy</li><li>pandas</li><li>pyproj</li></ul>
+<span class="go">View project <span aria-hidden="true">→</span></span>
+</span></a>
+</div></section>
+</div>
+</header>
+
+<div class="topbar"><div class="wrap"><a href="#">← Corentin Palasi · all projects</a><span><a href="https://github.com/corentinpalasi">GitHub</a> · <a href="https://www.linkedin.com/in/corentin-palasi-a18802225/">LinkedIn</a></span></div></div>
+<main class="wrap">
+
+<section class="proj stacked" id="concerts" style="--c:var(--green)">
+<span class="dot">3</span>
+<h2>Predicting who buys a concert ticket</h2>
+<div class="links top">
+<a class="btn pri" href="https://github.com/GabrielB-LUDE/kaggle-concerts/tree/corentin-logistic-regression"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>My code on GitHub</a>
+</div>
+<p class="note">The link opens my branch, <code>corentin-logistic-regression</code>, in the team repository. That branch holds my code and its README.</p>
+
+<div class="grid">
+<dl class="star">
+<dt>Situation</dt><dd>1-month Kaggle challenge, team of 2. Two data sources: a <strong>CSV</strong> of 30,000 concert offers (user profile, concert, price, discount, wishlist, travel searches) and a <strong>JSON</strong> of 550,000 music-app plays per user (artist, genre, listening time, saved tracks).</dd>
+<dt>Task</dt><dd>Predict which users buy a ticket during a 7-day presale.</dd>
+<dt>Action</dt><dd><ul><li>Turned the listening history into 81 features: affinity for the artist, recency, price versus usual spend, distance.</li><li>Validated with 5-fold cross-validation grouped by user, then compared 3 models.</li></ul></dd>
+<dt>Result</dt><dd class="res"><strong>3rd of 15 teams</strong> (F1 0.856). Listening data lifted F1 from 0.59 to 0.84.</dd>
+<dd class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>LightGBM</span></dd>
+</dl>
+<div class="ev">
+<div class="panel">
+<h3>Listening history is what makes the model work</h3>
+<p>Cross-validated F1, grouped by user. Light: offer data only. Dark: with listening features.</p>
+<div class="bars">
+<div class="bar"><span>Logistic, offers</span><u style="width:57.7%"></u><em>0.577</em></div>
+<div class="bar"><span>Logistic, + music</span><u class="hi" style="width:81.6%"></u><em>0.816</em></div>
+<div class="bar"><span>Forest, offers</span><u style="width:57.9%"></u><em>0.579</em></div>
+<div class="bar"><span>Forest, + music</span><u class="hi" style="width:82.2%"></u><em>0.822</em></div>
+<div class="bar"><span>LightGBM, offers</span><u style="width:58.6%"></u><em>0.586</em></div>
+<div class="bar"><span>LightGBM, + music</span><u class="hi" style="width:84.2%"></u><em>0.842</em></div>
+</div>
+</div>
+<div class="panel">
+<h3>Key numbers</h3>
+<ul class="facts">
+<li><b>3rd / 15</b><span>Final Kaggle ranking, out of 15 teams.</span></li>
+<li><b>0.856</b><span>F1 score on Kaggle's hidden test set (balance between catching buyers and avoiding false alarms; 1 is perfect).</span></li>
+<li><b>0.959</b><span>ROC-AUC in cross-validation: how well the model ranks buyers above non-buyers (1 is perfect).</span></li>
+</ul>
+</div>
+<div class="panel wide fit">
+<h3>What the model looks at</h3>
+<img src="img/concerts-features.png" alt="Bar chart from the notebook of the 20 most important LightGBM features, led by days since the user last played the artist, typical ticket spend, lead gap and whether the user saved the artist" width="1075" height="699" loading="lazy">
+<p class="cap">Straight from my notebook: the 20 features LightGBM relies on most. How recently the user played the artist, their usual ticket spend and their booking habits come first.</p>
+</div>
+</div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#lasore">← Lasore</a><a href="#rail">Rail Estate →</a></nav>
+</section>
+
+<section class="proj stacked" id="rail" style="--c:var(--teal)">
+<span class="dot">4</span>
+<h2>Rail Estate: do new Grand Paris stations raise housing prices?</h2>
+<div class="links top">
+<a class="btn pri" href="https://github.com/alexandref799/rail_estate"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Team repo on GitHub</a>
+<a class="btn" href="files/rail-estate-pitch.pdf">Download the PDF</a>
+</div>
+
+<div class="grid">
+<dl class="star">
+<dt>Situation</dt><dd>Le Wagon Data Science bootcamp, final project, team of 4.</dd>
+<dt>Task</dt><dd>Measure and predict how a new metro station changes property prices within 1 km.</dd>
+<dt>Action</dt><dd><ul><li>Joined 1.65 million property sales with 77 stations and local INSEE data.</li><li>Built 3 models (see below). My part: the XGBoost price model, the LSTM forecast and the data pipeline.</li><li>Delivered an API and an interactive map.</li></ul></dd>
+<dt>Result</dt><dd class="res"><strong>About +5.6% within 1 km</strong> in the 10 years after a station is signed. XGBoost R² 0.67.</dd>
+<dd class="tags"><span>Python</span><span>XGBoost</span><span>TensorFlow</span><span>FastAPI</span><span>Docker</span><span>Streamlit</span></dd>
+</dl>
+<div class="ev">
+<div class="panel wide"><h3>Three models, three questions</h3>
+<div class="models" aria-label="Three models, three questions">
+<div class="model"><img src="img/rail-ml.jpg" alt="Machine learning logo" width="295" height="210" loading="lazy"><b>Machine learning</b><span>XGBoost</span><p>Predict the price per m² at a given time and place.</p></div>
+<div class="model"><img src="img/rail-dml.jpg" alt="DoubleML logo" width="240" height="240" loading="lazy"><b>Causal inference</b><span>Double ML, difference-in-differences</span><p>Measure a station's impact on prices within 1 km, against a control zone.</p></div>
+<div class="model"><img src="img/rail-dl.jpg" alt="Deep learning logo" width="240" height="210" loading="lazy"><b>Deep learning</b><span>LSTM, GRU, Prophet</span><p>Forecast future prices around Grand Paris stations.</p></div>
+</div>
+</div>
+<div class="panel">
+<h3>Forecasting price per m² around a station</h3>
+<p>History (black) and forecast with its interval (orange and blue) for one station area. Project chart.</p>
+<img src="img/rail-forecast.png" alt="Line chart of price per square metre from 2013 to 2025 with a forecast to 2028 and a shaded interval" width="1200" height="375" loading="lazy">
+</div>
+<div class="panel">
+<h3>Which stations raise prices the most</h3>
+<p>Top 20 stations by estimated effect on price per m² (difference-in-differences, percentage points). Team pitch slide.</p>
+<img src="img/rail-slide-stations.jpg" alt="Bar chart of the top 20 Grand Paris stations by estimated price effect, led by Rosny Bois-Perrier, Châtillon Montrouge and Saint-Denis Pleyel" width="760" height="520" loading="lazy">
+</div>
+<div class="panel wide">
+<h3>Key numbers</h3>
+<ul class="facts">
+<li><b>1.65M</b><span>Property sales joined with station and neighbourhood data.</span></li>
+<li><b>77</b><span>Grand Paris Express stations studied.</span></li>
+<li><b>0.67</b><span>R² of my XGBoost: it explains 67% of the variation in price per m².</span></li>
+<li><b>+5.6%</b><span>Estimated price effect within 1 km, 10 years after a station is signed.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="deck" data-deck>
+<h3>Pitch deck</h3>
+<div class="dk-track" tabindex="0" aria-label="Pitch deck">
+<img src="img/decks/rail-01.jpg" alt="Rail Estate pitch deck, slide 1 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-02.jpg" alt="Rail Estate pitch deck, slide 2 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-03.jpg" alt="Rail Estate pitch deck, slide 3 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-04.jpg" alt="Rail Estate pitch deck, slide 4 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-05.jpg" alt="Rail Estate pitch deck, slide 5 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-06.jpg" alt="Rail Estate pitch deck, slide 6 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-07.jpg" alt="Rail Estate pitch deck, slide 7 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-08.jpg" alt="Rail Estate pitch deck, slide 8 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-09.jpg" alt="Rail Estate pitch deck, slide 9 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-10.jpg" alt="Rail Estate pitch deck, slide 10 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-11.jpg" alt="Rail Estate pitch deck, slide 11 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-12.jpg" alt="Rail Estate pitch deck, slide 12 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-13.jpg" alt="Rail Estate pitch deck, slide 13 of 14" width="1200" height="675" loading="lazy">
+<img src="img/decks/rail-14.jpg" alt="Rail Estate pitch deck, slide 14 of 14" width="1200" height="675" loading="lazy">
+</div>
+<div class="dk-bar"><button type="button" data-prev aria-label="Previous slide">←</button><span data-count>1 / 14</span><button type="button" data-next aria-label="Next slide">→</button></div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#concerts">← Concert ticket prediction</a><a href="#coffee">Coffee shop sales →</a></nav>
+</section>
+
+<section class="proj amber stacked" id="coffee" style="--c:var(--amber)">
+<span class="dot">5</span>
+<h2>Coffee shop sales: what drives revenue, and can it be forecast?</h2>
+<div class="links top">
+<a class="btn pri" href="https://github.com/corentinpalasi/coffee-shop-sales"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code on GitHub</a>
+</div>
+
+<div class="grid">
+<dl class="star">
+<dt>Situation</dt><dd>Personal project on a Kaggle dataset: 149,000 sales from 3 New York coffee shops.</dd>
+<dt>Task</dt><dd>Understand what drives revenue, then try to forecast daily revenue per store.</dd>
+<dt>Action</dt><dd><ul><li>Explored the data in SQL and pandas, and ran a basket analysis.</li><li>Forecast each store's revenue for the next day with machine learning models (linear regression, random forest), and compared them with a basic calculation: the average of the last 7 days.</li><li>Built an interactive dashboard.</li></ul></dd>
+<dt>Result</dt><dd class="res"><ul><li><strong>Analysis:</strong> revenue doubled from January to June because there were more customers, not bigger baskets.</li><li><strong>Forecast:</strong> the basic calculation won. Simply averaging the last 7 days predicted tomorrow's revenue better than linear regression or random forest trained on the past data.</li></ul></dd>
+<dd class="tags"><span>Python</span><span>DuckDB SQL</span><span>scikit-learn</span><span>Streamlit</span></dd>
+</dl>
+<div class="ev">
+<div class="panel">
+<h3>Revenue more than doubled in six months</h3>
+<img src="img/coffee-daily.png" alt="Line chart of daily revenue across the 3 stores from January to June 2023, with the 7-day average rising from about 2.4 thousand to 5.5 thousand dollars a day" width="1210" height="506" loading="lazy">
+</div>
+<div class="panel">
+<h3>The morning rush, every day of the week</h3>
+<img src="img/coffee-heatmap.png" alt="Heatmap of tickets by weekday and hour: the darkest cells are 8 to 10 am on every day, with little difference between weekdays and weekends" width="1210" height="462" loading="lazy">
+<p class="cap">Tickets by day and hour, all stores. 8 to 10 am dominates, weekends included.</p>
+</div>
+<div class="panel">
+<h3>Which model forecasts daily sales best?</h3>
+<p>Average error per store and per day, tested on April to June. <b>Shorter bar = better.</b></p>
+<div class="bars">
+<div class="bar"><span>Average of last 7 days</span><u class="hi" style="width:51%"></u><em>$212</em></div>
+<div class="bar"><span>Linear regression</span><u style="width:53%"></u><em>$223</em></div>
+<div class="bar"><span>Random forest</span><u style="width:100%"></u><em>$420</em></div>
+</div>
+<table class="mt">
+<thead><tr><th></th><th>Error ($)</th><th>Error (%)</th><th>R²</th></tr></thead>
+<tbody>
+<tr class="hi"><td>Average of last 7 days</td><td>$212</td><td>13.4%</td><td>0.37</td></tr>
+<tr><td>Linear regression</td><td>$223</td><td>13.6%</td><td>0.32</td></tr>
+<tr><td>Random forest</td><td>$420</td><td>24.7%</td><td>−1.17</td></tr>
+</tbody></table>
+<p class="cap"><b>Error (%)</b>: how far the forecast is from the real revenue, on average. <b>R²</b>: share of the day-to-day ups and downs the forecast explains (1 is perfect, below 0 is worse than guessing the average). The basic calculation wins on all three, and no method explains much: daily sales are hard to predict with 6 months of data.</p>
+</div>
+<div class="panel">
+<h3>Key numbers</h3>
+<ul class="facts">
+<li><b>×2</b><span>Monthly revenue doubled from January to June.</span></li>
+<li><b>$5.98</b><span>Average spend per ticket: baskets did not grow, so the growth came from more customers.</span></li>
+<li><b>46%</b><span>Share of revenue made between 7 and 11 am.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#rail">← Rail Estate</a><a href="#gps">Secret meetings in GPS traces →</a></nav>
+</section>
+
+<section class="proj stacked" id="gps" style="--c:var(--amber)">
+<span class="dot">6</span>
+<h2>Finding two people's secret meetings in 135 million GPS points</h2>
+<div class="links top">
+<a class="btn pri" href="https://github.com/corentinpalasi/gps-meeting-detection"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Notebook on GitHub</a>
+</div>
+
+<div class="grid">
+<dl class="star">
+<dt>Situation</dt><dd>DefenseTech Hackathon at CentraleSupélec: one day, 9 am to 11 pm, team of 5. The challenge mixed cryptocurrency, OSINT and data analysis, so we split the work: teammates specialised in crypto took that part, and I took the OSINT and data analysis described here. The dataset: <strong>135 million rows</strong> of ad-tech GPS traces, 6,250 phones in Paris over one month, one position every 2 minutes.</dd>
+<dt>Task</dt><dd>Two people meet in secret, at irregular times. Find when and where.</dd>
+<dt>Action</dt><dd><ul><li>Computed the distance between the two people at every 2-minute slot of the month.</li><li>Grouped the near-zero slots into meetings and located them on the map.</li><li>Checked the place is neutral by estimating each person's home from night-time positions.</li></ul></dd>
+<dt>Result</dt><dd class="res"><strong>7 meetings in 30 days</strong>, all within 20 m of the same place, far from both homes.</dd>
+<dd class="tags"><span>Python</span><span>numpy</span><span>pandas</span><span>pyproj</span></dd>
+</dl>
+<div class="ev">
+<div class="panel">
+<h3>The meetings show up as dark bands</h3>
+<p>Distance in metres between the two people, for each day of the month (rows) and each 2-minute slot of the day (columns, 720 per day). Dark means under 100 m. Chart straight from my notebook, axis labels in French.</p>
+<img src="img/gps-heatmap.png" alt="Heatmap of distance between two people by day and time of day, with seven short dark bands marking meetings" width="543" height="438" loading="lazy">
+</div>
+<div class="panel">
+<h3>Key numbers</h3>
+<ul class="facts">
+<li><b>135M</b><span>GPS points analysed: 6,250 phones over 30 days.</span></li>
+<li><b>7</b><span>Secret meetings found between the two people.</span></li>
+<li><b>~20 m</b><span>All 7 meetings took place at the same spot, within about 20 metres.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#coffee">← Coffee shop sales</a><a href="#">All projects →</a></nav>
+</section>
+
+<section class="proj stacked" id="magistria" style="--c:var(--teal)">
+<span class="dot">1</span>
+<h2>MagistrIA: case summaries for judges</h2>
+<div class="links top">
+<a class="btn pri" href="https://github.com/am1nkv/magistria"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>MagistrIA repo</a>
+</div>
+
+<div class="grid">
+<dl class="star">
+<dt>Situation</dt><dd>Microsoft AI x Justice Hackathon, Paris, October 2026: one day, team of 5 (2 engineers, 3 law students).</dd>
+<dt>Task</dt><dd>Judges spend hours reading case files before they can even rank cases by urgency.</dd>
+<dt>Action</dt><dd><ul><li>Morning: we interviewed lawyers and called magistrates to understand how they prepare a case.</li><li>Afternoon: we built a working MVP. It reads the case PDFs and an LLM writes a neutral summary sheet. Every point links back to its source (document, page, paragraph), and every article the parties cite links to the right code (Code civil, Code pénal, Code de commerce…), so the judge can check it in one click.</li><li><strong>My part:</strong><ul>
+<li><strong>Talking to magistrates:</strong> I interviewed them on how they read a case file, and turned their answers into the judge's workflow in the app: what goes on the sheet, in which order, and what the judge must be able to check.</li>
+<li><strong>Coded the local AI mode:</strong> so case files never leave the court, I added Ollama as a second LLM, switched with one setting from Mistral Large on Azure.</li>
+<li><strong>Coded the PDF export:</strong> it turns the sheet into a 4-page A4 PDF that keeps every source.</li>
+<li><strong>Connected official sources:</strong> I set up and tested access to the Légifrance and Judilibre APIs, to fetch the cited articles and case law.</li>
+</ul></li></ul></dd>
+<dt>Result</dt><dd class="res"><strong>3rd of 12 teams</strong>, with a working MVP built in one day from what users told us that morning.</dd>
+<dd class="tags"><span>Python</span><span>FastAPI</span><span>Mistral Large on Azure</span><span>Ollama</span><span>React</span></dd>
+</dl>
+<div class="ev">
+<div class="panel wide">
+<h3>The app: a sourced case sheet for the judge</h3>
+<img src="img/magistria-app.jpg" alt="MagistrIA case sheet in French for a fictional commercial lease case: the two filed documents, facts with source badges, contested facts side by side, procedure timeline, each side's claims and arguments, cited articles with links, and the exhibits of each party" width="1200" height="1505" loading="lazy">
+<p class="cap">Our app on a fictional case (sections 3 to 8 of the sheet). Every point has a clickable source (document · page · paragraph, ✓ when the quote was found) that opens the PDF at that page. Cited articles link to the code, and each side's exhibits are listed. Click to enlarge.</p>
+</div>
+<div class="panel wide team"><img src="img/magistria-team.jpg" alt="The MagistrIA team of five at the hackathon, in front of a wall of sticky notes from the morning interviews" width="1200" height="900" loading="lazy"><p class="cap">Our team, with the morning's problem map on the wall behind us.</p></div>
+</div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#">← All projects</a><a href="#lasore">Lasore →</a></nav>
+</section>
+
+<section class="proj stacked" id="lasore" style="--c:var(--green)">
+<span class="dot">2</span>
+<h2>Lasore: a game to use your phone less</h2>
+
+<div class="grid">
+<div>
+<dl class="star">
+<dt>Situation</dt><dd>6-month start-up program at Esade (IDEAUP Challenge, Ennova), 2023, team of 2.</dd>
+<dt>Task</dt><dd>Pick a real problem and build a credible start-up answer to it. We chose phone overuse.</dd>
+<dt>Action</dt><dd><ul><li><strong>Understood the problem:</strong> talked with people about their phone habits and read research on attention and addiction.</li><li><strong>Defined the features from these sources</strong> and from what existing apps do: an observation period, a diagnosis, a personal treatment plan and game rewards, guided by a robot coach, Phono. Business model: ads and partnerships.</li></ul></dd>
+<dt>Result</dt><dd class="res"><strong>Finalist, top 4 of 10 teams</strong>, pitched on stage at the Final Gala in front of hundreds of people and a jury of investors from several Barcelona funds.</dd>
+<dd class="tags"><span>User research</span><span>Gamification</span><span>Business model</span><span>Pitch</span></dd>
+</dl>
+</div>
+<div class="ev">
+<div class="panel wide"><h3>Pitching at the Final Gala</h3>
+<div class="shots g">
+<div><img src="img/lasore-stage.jpg" alt="Corentin presenting Lasore on stage at the IDEAUP Final Gala, with the Phono robot on the screen" width="436" height="785" loading="lazy"><p class="cap">Presenting at the Final Gala</p></div>
+<div><img src="img/lasore-team.jpg" alt="Team Lasore finalist card for the IDEAUP Challenge, Esade Ennova" width="439" height="785" loading="lazy"><p class="cap">Team Lasore, IDEAUP finalist</p></div>
+</div>
+</div>
+<div class="after wide"><b>Afterwards, for myself</b>
+<p>Years later, Claude made it possible for me to build the app on my own, for personal use. I now use it to develop my skills. It keeps the base idea: Phono runs my day and I earn points for real actions, like signing up for a hackathon or completing a quiz.</p>
+<img class="zoom" src="img/lasore-header.jpg" alt="Lasore app header: Phono the robot, a greeting with today's number of tasks, points, level, day streak, and tabs for today, events, hackathons, news, goals, training, tracking and year" width="1746" height="418" loading="lazy">
+<p class="cap">Tabs for events and hackathons feed the points system.</p>
+<div class="pair"><div><img class="zoom" src="img/lasore-tracker.jpg" alt="Mock-up of the Lasore learning tracker with example topics: learn to code in Python, understand machine learning, practise SQL, each with a 14-day streak, quiz score and buttons; below, a quiz history and questions to review" width="1500" height="815" loading="lazy">
+<p class="cap">Learning tracker: streaks, quiz scores and questions to review per topic.</p></div><div><img class="zoom" src="img/lasore-goals.jpg" alt="Mock-up of the Lasore goals page with example goals read live from Notion, in four columns: today, next week, career and learning" width="1500" height="550" loading="lazy">
+<p class="cap">Goals, read live from Notion. My objectives and my training history are stored in Notion databases, so the app works with Claude, ChatGPT and other training platforms.</p></div></div>
+<p class="cap">The tracker and goals are shown with example data instead of my real ones.</p>
+<p class="how"><strong>How it is built:</strong> a single page in HTML, CSS and JavaScript. Notion is the shared memory: my goals and training journal live in Notion databases that the app reads and writes through Claude's Notion connector. Claude generates the quizzes, and quizzes done in ChatGPT or other platforms are logged in the same Notion journal, so everything ends up in one place.</p></div>
+</div>
+</div>
+<div class="deck" data-deck>
+<h3>Final Gala pitch deck</h3>
+<div class="dk-track" tabindex="0" aria-label="Final Gala pitch deck">
+<img src="img/decks/lasore-01.jpg" alt="Lasore pitch deck, slide 1 of 6" width="1200" height="675" loading="lazy">
+<img src="img/decks/lasore-02.jpg" alt="Lasore pitch deck, slide 2 of 6" width="1200" height="675" loading="lazy">
+<img src="img/decks/lasore-03.jpg" alt="Lasore pitch deck, slide 3 of 6" width="1200" height="675" loading="lazy">
+<img src="img/decks/lasore-04.jpg" alt="Lasore pitch deck, slide 4 of 6" width="1200" height="675" loading="lazy">
+<img src="img/decks/lasore-05.jpg" alt="Lasore pitch deck, slide 5 of 6" width="1200" height="675" loading="lazy">
+<img src="img/decks/lasore-06.jpg" alt="Lasore pitch deck, slide 6 of 6" width="1200" height="675" loading="lazy">
+</div>
+<div class="dk-bar"><button type="button" data-prev aria-label="Previous slide">←</button><span data-count>1 / 6</span><button type="button" data-next aria-label="Next slide">→</button></div>
+</div>
+<nav class="pn" aria-label="Other projects"><a href="#magistria">← MagistrIA</a><a href="#concerts">Concert ticket prediction →</a></nav>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>Corentin Palasi · ESSEC x CentraleSupélec</span>
+<a href="https://github.com/corentinpalasi">github.com/corentinpalasi</a>
+</div>
+</footer>
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<script>
+{
+const ids=["magistria","lasore","concerts","rail","coffee","gps"];
+const show=()=>{
+const h=location.hash.slice(1);
+const on=ids.includes(h);
+document.body.classList.toggle("detail",on);
+for(const sec of document.querySelectorAll("main .proj")) sec.classList.toggle("on",sec.id===h);
+window.scrollTo(0,0);
+document.title=on?document.querySelector("#"+h+" h2").textContent+" · Corentin Palasi":"Corentin Palasi portfolio";
+};
+for(const d of document.querySelectorAll("[data-deck]")){
+const t=d.querySelector(".dk-track"),c=d.querySelector("[data-count]"),imgs=t.querySelectorAll("img"),n=imgs.length;
+const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(n-1,i));imgs[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
+d.querySelector("[data-prev]").addEventListener("click",()=>go(cur()-1));
+d.querySelector("[data-next]").addEventListener("click",()=>go(cur()+1));
+t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}});
+t.addEventListener("scroll",()=>{c.textContent=(cur()+1)+" / "+n},{passive:true});
+}
+const cb=document.querySelector(".cvbtn"),cvb=document.getElementById("cv");
+cb.addEventListener("click",()=>{const o=cb.getAttribute("aria-expanded")==="true";cb.setAttribute("aria-expanded",String(!o));cvb.hidden=o;cb.textContent=o?"View my CV":"Hide my CV";});
+const lb=document.querySelector(".lb"),lbi=lb.querySelector("img");
+const closeLb=()=>{lb.hidden=true;lbi.removeAttribute("src");};
+document.querySelectorAll(".zoom,.panel img,.shots img").forEach(im=>{im.classList.add("zoom");im.tabIndex=0;im.setAttribute("role","button");
+const open=()=>{lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.hidden=false;lb.querySelector("button").focus();};
+im.addEventListener("click",open);im.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
+lb.addEventListener("click",closeLb);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)closeLb();});
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
